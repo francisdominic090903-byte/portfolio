@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Francis Dominic G. Tenorio | BSIT Student Portfolio</title>
+    <meta name="description" content="4th-year BSIT student at St. Anthony's College seeking OJT experience." />
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'dark';
+            if (theme === 'dark') document.documentElement.classList.add('dark');
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body
+    class="flex min-h-screen flex-col overflow-x-hidden bg-slate-50 font-sans text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300">
+    <a href="#main"
+        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-sky-500 focus:px-3 focus:py-2 focus:text-slate-950">Skip
+        to content</a>
+
+    <header
+        class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+        <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+            <a href="index.html"
+                class="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">Francis Dominic G.
+                <span class="text-sky-600 dark:text-sky-400">Tenorio</span></a>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <nav aria-label="Main" class="hidden gap-1 text-sm font-medium sm:flex">
+                    <a href="index.html" aria-current="page"
+                        class="rounded-md bg-slate-100 px-3 py-1.5 text-sky-600 dark:bg-slate-800 dark:text-sky-400">Home</a>
+                    <a href="about.html"
+                        class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">About</a>
+                    <a href="projects.html"
+                        class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Projects</a>
+                    <a href="skills.html"
+                        class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Skills</a>
+                    <a href="seminars.html"
+                        class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Seminars</a>
+                    <a href="contact.html"
+                        class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Contact</a>
+                </nav>
+                <button id="theme-toggle" type="button" aria-label="Toggle color theme"
+                    class="rounded-md border border-slate-200 p-2 text-slate-700 transition hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-400">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path stroke-linecap="round"
+                            d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+                    </svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg class="block h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+                    </svg>
+                </button>
+                <button id="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    class="rounded-md border border-slate-200 p-2 text-slate-700 dark:border-slate-700 dark:text-slate-200 sm:hidden">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <nav id="mobile-menu" aria-label="Mobile"
+            class="hidden border-t border-slate-200 px-6 py-3 text-sm font-medium dark:border-slate-800 sm:hidden">
+            <a href="index.html" aria-current="page"
+                class="block rounded-md bg-slate-100 px-3 py-2 text-sky-600 dark:bg-slate-800 dark:text-sky-400">Home</a>
+            <a href="about.html"
+                class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">About</a>
+            <a href="projects.html"
+                class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Projects</a>
+            <a href="skills.html"
+                class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Skills</a>
+            <a href="seminars.html"
+                class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Seminars</a>
+            <a href="contact.html"
+                class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Contact</a>
+        </nav>
+    </header>
+
+    <main id="main" class="flex-1">
+        <section class="mx-auto grid max-w-5xl items-center gap-10 px-6 py-14 sm:py-20 md:grid-cols-2">
+            <div>
+                <p class="mb-3 text-sm font-medium uppercase tracking-wider text-sky-600 dark:text-sky-400">4th-Year
+                    BSIT Student • St. Anthony's College</p>
+                <h1
+                    class="font-display text-4xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-5xl">
+                    Francis Dominic G. Tenorio</h1>
+                <p class="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-300">Information Technology
+                    student based in San Jose de Buenavista, Antique. I build academic web applications, troubleshoot PC
+                    and mobile hardware, and explore basic system security and actively seeking hands-on OJT experience
+                    to grow my skills in a real-world IT environment.</p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="projects.html"
+                        class="rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400">View
+                        My Projects</a>
+                    <a href="https://github.com/francisdominic090903-byte" target="_blank" rel="noopener noreferrer"
+                        class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:border-sky-600 hover:text-sky-600 dark:border-slate-700 dark:bg-transparent dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-400">GitHub
+                        Profile</a>
+                </div>
+            </div>
+            <div class="mx-auto w-full max-w-sm md:max-w-none">
+                <div
+                    class="aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-900">
+                    <img src="profile.jpg" alt="Francis Dominic G. Tenorio"
+                        class="h-full w-full object-cover object-top" />
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer
+        class="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        © 2026 Francis Dominic G. Tenorio. Built with HTML &amp; Tailwind CSS.
+    </footer>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

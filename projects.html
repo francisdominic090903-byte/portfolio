@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Francis Dominic G. Tenorio</title>
+  <meta name="description" content="Academic and technical projects." />
+  <script>
+    (function () {
+      const theme = localStorage.getItem('theme') || 'dark';
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="flex min-h-screen flex-col overflow-x-hidden bg-slate-50 font-sans text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-sky-500 focus:px-3 focus:py-2 focus:text-slate-950">Skip to content</a>
+
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+      <a href="index.html" class="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">Francis Dominic <span class="text-sky-600 dark:text-sky-400">Tenorio</span></a>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <nav aria-label="Main" class="hidden gap-1 text-sm font-medium sm:flex">
+          <a href="index.html" class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Home</a>
+          <a href="about.html" class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">About</a>
+          <a href="projects.html" aria-current="page" class="rounded-md bg-slate-100 px-3 py-1.5 text-sky-600 dark:bg-slate-800 dark:text-sky-400">Projects</a>
+          <a href="skills.html" class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Skills</a>
+          <a href="seminars.html" class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Seminars</a>
+          <a href="contact.html" class="rounded-md px-3 py-1.5 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Contact</a>
+        </nav>
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme"
+          class="rounded-md border border-slate-200 p-2 text-slate-700 transition hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-400">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="block h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+        <button id="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"
+          class="rounded-md border border-slate-200 p-2 text-slate-700 dark:border-slate-700 dark:text-slate-200 sm:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Mobile" class="hidden border-t border-slate-200 px-6 py-3 text-sm font-medium dark:border-slate-800 sm:hidden">
+      <a href="index.html" class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Home</a>
+      <a href="about.html" class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">About</a>
+      <a href="projects.html" aria-current="page" class="block rounded-md bg-slate-100 px-3 py-2 text-sky-600 dark:bg-slate-800 dark:text-sky-400">Projects</a>
+      <a href="skills.html" class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Skills</a>
+      <a href="seminars.html" class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Seminars</a>
+      <a href="contact.html" class="block rounded-md px-3 py-2 text-slate-600 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="flex-1">
+    <section class="mx-auto max-w-5xl px-6 py-14 sm:py-20">
+<div class="mb-10"><h1 class="font-display text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Academic &amp; Technical Projects</h1><p class="mt-2 text-slate-600 dark:text-slate-400">Selected systems and labs developed during my BSIT coursework.</p></div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">Ongoing Capstone Project • 2026</span>
+            <h2 class="font-display mb-2 mt-1 text-xl font-semibold text-slate-900 dark:text-white">AIRIS — AI Repository Institutional System</h2>
+            <p class="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Collaborative institutional thesis repository featuring AI metadata extraction, vector-based semantic search, an interactive knowledge graph, and a RAG research assistant.</p>
+          </div>
+          <div><div class="flex flex-wrap gap-2 text-xs"><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Laravel</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">PHP</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Tailwind CSS</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Supabase / PostgreSQL</span></div></div>
+        </article>
+        <article class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">Live Web App • 2026</span>
+            <h2 class="font-display mb-2 mt-1 text-xl font-semibold text-slate-900 dark:text-white">Alva Resto Silog House Ordering System</h2>
+            <p class="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Web-based ordering management and promotional platform with customer authentication, cart and checkout workflow, order history, PHPMailer email notifications, and an admin analytics dashboard.</p>
+          </div>
+          <div><div class="flex flex-wrap gap-2 text-xs"><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">PHP</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Supabase</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">PHPMailer</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Vercel</span></div><div class="mt-4 flex gap-4 text-sm font-medium"><a href="https://alva-resto-silog-house.vercel.app" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 hover:underline">Live Demo</a><a href="https://github.com/francisdominic090903-byte/alva-resto-silog-house" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:underline">GitHub Repo</a></div></div>
+        </article>
+        <article class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">Institutional System • 2026</span>
+            <h2 class="font-display mb-2 mt-1 text-xl font-semibold text-slate-900 dark:text-white">Scholarship Management &amp; SMS Alert System</h2>
+            <p class="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Built for St. Anthony's College's ISPSO office to manage scholarship records with automated SMS notifications and image verification integration.</p>
+          </div>
+          <div><div class="flex flex-wrap gap-2 text-xs"><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">PHP</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">MySQL</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Tailwind CSS</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Sightengine &amp; SMS API</span></div></div>
+        </article>
+        <article class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">Web Portal &amp; Database • 2025–2026</span>
+            <h2 class="font-display mb-2 mt-1 text-xl font-semibold text-slate-900 dark:text-white">Internship Portal &amp; SanJoseLink-JobApp</h2>
+            <p class="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Developed a PHP/MySQL Internship Management Portal with role-based admin and student dashboards, and maintained the SanJoseLink-JobApp database project on Cloud Firestore.</p>
+          </div>
+          <div><div class="flex flex-wrap gap-2 text-xs"><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">PHP</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">MySQL</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Cloud Firestore</span></div><div class="mt-4 flex gap-4 text-sm font-medium"><a href="https://github.com/francisdominic090903-byte/MyJobApplication" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 hover:underline">GitHub Repo</a></div></div>
+        </article>
+        <article class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60 flex flex-col justify-between md:col-span-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">Security &amp; Hardware Hands-On • 2026</span>
+            <h2 class="font-display mb-2 mt-1 text-xl font-semibold text-slate-900 dark:text-white">VirtualBox Security Lab &amp; Hardware Troubleshooting</h2>
+            <p class="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Completed a controlled penetration testing lab in Oracle VM VirtualBox using Kali Linux and Metasploitable (Nmap scans, Slowloris testing, Metasploit exercises, and technical reporting), alongside hands-on custom desktop PC assembly, laptop SSD upgrades, and basic mobile device hardware repairs.</p>
+          </div>
+          <div><div class="flex flex-wrap gap-2 text-xs"><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Oracle VM VirtualBox</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Kali Linux</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Nmap</span><span class="rounded bg-slate-100 px-2.5 py-1 text-slate-700 dark:bg-slate-800 dark:text-slate-300">PC &amp; Hardware Troubleshooting</span></div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+    © 2026 Francis Dominic G. Tenorio. Built with HTML &amp; Tailwind CSS.
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
