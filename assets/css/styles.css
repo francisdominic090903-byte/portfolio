@@ -1,0 +1,421 @@
+/* =========================================================
+   Portfolio – shared styles (zero-build, sits next to Tailwind CDN)
+   Motion rules: transform + opacity only for hover/entrance,
+   tiered reduced-motion handling at the bottom.
+   ========================================================= */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --accent: 14, 165, 233; /* sky-500 */
+}
+
+/* ---------- 1. Cross-document view transitions ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+header {
+  view-transition-name: site-header;
+}
+
+main {
+  view-transition-name: page-content;
+}
+
+::view-transition-group(site-header) {
+  z-index: 2; /* navbar stays above the sliding page content */
+}
+
+@keyframes vt-page-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes vt-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+::view-transition-old(page-content) {
+  animation: vt-page-out 260ms var(--ease-out) both;
+}
+
+::view-transition-new(page-content) {
+  animation: vt-page-in 260ms var(--ease-out) both;
+}
+
+/* ---------- 2. Fallback transitions (browsers without VT) ---------- */
+@keyframes pg-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+html.no-vt main {
+  animation: pg-fade-in 260ms var(--ease-out) both;
+}
+
+html.no-vt.is-leaving main {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 180ms ease-in, transform 180ms ease-in;
+  animation: none;
+}
+
+/* ---------- 3. Atmosphere: ambient glow + dot grid ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 38% at 50% -6%, rgba(var(--accent), 0.14), transparent 70%),
+    radial-gradient(rgba(71, 85, 105, 0.16) 1px, transparent 1.2px) 0 0 / 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+}
+
+html.dark body::before {
+  background:
+    radial-gradient(60% 38% at 50% -6%, rgba(var(--accent), 0.17), transparent 70%),
+    radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1.2px) 0 0 / 24px 24px;
+}
+
+main,
+footer {
+  position: relative;
+}
+
+:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+html.dark :focus-visible {
+  outline-color: #38bdf8;
+}
+
+/* ---------- 4. Glass navbar ---------- */
+html body > header {
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+html.dark body > header {
+  background-color: rgba(2, 6, 23, 0.68) !important;
+  border-bottom-color: rgba(51, 65, 85, 0.7);
+}
+
+header nav a {
+  position: relative;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* hover underline (non-active desktop links) */
+header nav[aria-label="Main"] a:not([aria-current])::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s var(--ease-out);
+}
+
+header nav[aria-label="Main"] a:not([aria-current]):hover::after,
+header nav[aria-label="Main"] a:not([aria-current]):focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* active tab pill */
+header nav a[aria-current="page"] {
+  box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.3);
+}
+
+html.dark header nav a[aria-current="page"] {
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.3);
+}
+
+/* theme toggle */
+#theme-toggle,
+#menu-btn {
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+#theme-toggle svg {
+  transition: transform 0.4s var(--ease-out);
+}
+
+#theme-toggle:hover svg {
+  transform: rotate(25deg) scale(1.08);
+}
+
+#theme-toggle:active {
+  transform: scale(0.92);
+}
+
+@keyframes theme-swap {
+  from { transform: rotate(-120deg) scale(0.4); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+#theme-toggle.is-swapping svg {
+  animation: theme-swap 0.45s var(--ease-out);
+}
+
+/* ---------- 5. Contrast helpers (light mode) ---------- */
+html:not(.dark) :is(main, header, footer) .text-sky-600 {
+  color: #0369a1;
+}
+
+html:not(.dark) main a.bg-sky-600 {
+  background-color: #0369a1;
+}
+
+html:not(.dark) main a.bg-sky-600:hover {
+  background-color: #075985;
+}
+
+/* ---------- 6. Typography ---------- */
+main h1,
+main h2 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+main section.grid h1 {
+  letter-spacing: -0.035em;
+  background-image: linear-gradient(120deg, #0f172a 25%, #0369a1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.dark main section.grid h1 {
+  background-image: linear-gradient(120deg, #ffffff 30%, #7dd3fc 100%);
+}
+
+/* ---------- 7. Hero photo frame ---------- */
+main .aspect-\[4\/5\] {
+  position: relative;
+  box-shadow:
+    0 0 0 6px rgba(var(--accent), 0.1),
+    0 28px 60px -28px rgba(var(--accent), 0.45);
+  border-color: rgba(var(--accent), 0.4);
+}
+
+/* ---------- 8. Cards ---------- */
+.card {
+  position: relative;
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.25s ease,
+    opacity 0.3s ease;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 16px 36px -16px rgba(var(--accent), 0.5);
+  transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+  main .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--accent), 0.6) !important;
+  }
+
+  main .card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- 9. Buttons / links ---------- */
+main a.rounded-lg {
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (hover: hover) {
+  main a.rounded-lg:hover {
+    transform: translateY(-2px);
+  }
+}
+
+main a.rounded-lg:active {
+  transform: scale(0.97);
+}
+
+/* decorative arrows (hidden from assistive tech where supported) */
+main a[target="_blank"]::after,
+main section.grid a[href="projects.html"]::after {
+  display: inline-block;
+  margin-left: 0.3em;
+  transition: transform 0.25s var(--ease-out);
+}
+
+main a[target="_blank"]::after {
+  content: "\2197";
+  content: "\2197" / "";
+}
+
+main section.grid a[href="projects.html"]::after {
+  content: "\2192";
+  content: "\2192" / "";
+}
+
+main a[target="_blank"]:hover::after {
+  transform: translate(2px, -2px);
+}
+
+main section.grid a[href="projects.html"]:hover::after {
+  transform: translateX(3px);
+}
+
+main a svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+main a:hover svg {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+/* ---------- 10. Seminars timeline ---------- */
+ul.timeline {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+ul.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(var(--accent), 0.6), rgba(148, 163, 184, 0.3));
+}
+
+ul.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.35rem - 4.5px);
+  top: 1.35rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94a3b8;
+  box-shadow: 0 0 0 3px #f8fafc;
+}
+
+html.dark ul.timeline > li::before {
+  background: #64748b;
+  box-shadow: 0 0 0 3px #020617;
+}
+
+ul.timeline > li.featured::before {
+  background: #0284c7;
+  box-shadow: 0 0 0 3px #f8fafc, 0 0 0 5px rgba(var(--accent), 0.35);
+}
+
+html.dark ul.timeline > li.featured::before {
+  background: #38bdf8;
+  box-shadow: 0 0 0 3px #020617, 0 0 0 5px rgba(var(--accent), 0.4);
+}
+
+ul.timeline > li.featured {
+  background-image: linear-gradient(135deg, rgba(var(--accent), 0.12), transparent 65%);
+  border-color: rgba(var(--accent), 0.55);
+  padding: 1.25rem;
+}
+
+/* ---------- 11. Staggered reveal ---------- */
+html.js-reveal .reveal:not(.in) {
+  opacity: 0;
+  translate: 0 14px;
+}
+
+html.js-reveal .reveal {
+  transition:
+    opacity 0.5s ease-out,
+    translate 0.55s var(--ease-out),
+    transform 0.3s var(--ease-out),
+    border-color 0.25s ease;
+}
+
+/* ---------- 12. Reduced motion (tiered) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Tier 1: remove cross-page slide + fade */
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  html.no-vt main,
+  html.no-vt.is-leaving main {
+    animation: none;
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  /* Tier 1: remove displacement from hover/entrance, keep colour feedback */
+  main .card:hover,
+  main a.rounded-lg:hover,
+  main a.rounded-lg:active,
+  #theme-toggle:hover svg,
+  #theme-toggle:active,
+  main a:hover svg,
+  main a[target="_blank"]:hover::after,
+  main section.grid a[href="projects.html"]:hover::after {
+    transform: none;
+  }
+
+  #theme-toggle.is-swapping svg {
+    animation: none;
+  }
+
+  header nav[aria-label="Main"] a:not([aria-current])::after {
+    transition: opacity 0.15s ease;
+    transform: none;
+    opacity: 0;
+  }
+
+  header nav[aria-label="Main"] a:not([aria-current]):hover::after,
+  header nav[aria-label="Main"] a:not([aria-current]):focus-visible::after {
+    opacity: 1;
+  }
+
+  html.js-reveal .reveal:not(.in) {
+    translate: none;
+  }
+}
